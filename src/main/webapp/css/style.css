@@ -1,0 +1,354 @@
+/* 
+   ==========================================================================
+   PALETA RECALIBRATĂ (Faded Yellow & Professional Navy)
+   ========================================================================== 
+*/
+:root {
+    --primary-dark: #343d4b;    /* Bleumarin - Profesionalism */
+    --accent-blue: #4c5f8b;     /* Albastru stins - Seriozitate */
+    --soft-accent: #d9a37c;     /* Portocaliu Peach - Energie & Accente */
+    --highlight: #c1545d;       /* Roșu Rose - Notă finală & Erori */
+    --cream-faded: #fcf8e3;     /* Galben Faded - Pentru un feedback AI calm */
+    --bg-light: #f4f7f9;        /* Fundal neutru */
+    --white: #ffffff;
+}
+
+/* 
+   ==========================================================================
+   STILURI GENERALE & LAYOUT
+   ========================================================================== 
+*/
+body { 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    line-height: 1.6; 
+    margin: 0;
+    padding: 40px 20px; 
+    background-color: var(--bg-light); 
+    color: var(--primary-dark); 
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.welcome-section { 
+    text-align: center; 
+    margin-bottom: 50px; 
+}
+
+.welcome-section h1 { 
+    color: var(--primary-dark); 
+    font-size: 2.8em; 
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: var(--accent-blue);
+    font-size: 1.2em;
+}
+
+/* 
+   ==========================================================================
+   INDEX - GRILA DE CARDURI (CENTRATA)
+   ========================================================================== 
+*/
+.quiz-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 340px)); 
+    gap: 30px; 
+    justify-content: center; 
+    padding: 20px 0;
+}
+
+.quiz-card { 
+    background: var(--white); 
+    padding: 35px; 
+    border-radius: 16px; 
+    box-shadow: 0 4px 15px rgba(52, 61, 75, 0.05); 
+    display: flex; 
+    flex-direction: column; 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(52, 61, 75, 0.1);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.quiz-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--soft-accent); /* Dunga portocalie */
+}
+
+.quiz-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 30px rgba(217, 163, 124, 0.15); 
+    border-color: var(--soft-accent);
+}
+
+.subject-tag { 
+    background: var(--soft-accent); 
+    color: var(--white); 
+    padding: 5px 12px; 
+    border-radius: 4px; 
+    font-size: 0.75em; 
+    font-weight: 700; 
+    margin-bottom: 15px; 
+    align-self: flex-start;
+    text-transform: uppercase;
+}
+
+/* 
+   ==========================================================================
+   PAGINA DE TEST (QUIZ INTERFACE)
+   ========================================================================== 
+*/
+.quiz-container { max-width: 800px; margin: 0 auto; }
+
+.header-info { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    color: var(--accent-blue); 
+    font-size: 0.9em; 
+    margin-bottom: 15px; 
+    font-weight: 600;
+}
+
+.difficulty-badge { 
+    background: var(--primary-dark); 
+    color: var(--white); 
+    padding: 4px 10px; 
+    border-radius: 4px; 
+}
+
+.progress-bar { 
+    background: rgba(76, 95, 139, 0.1); 
+    height: 10px; 
+    border-radius: 10px; 
+    overflow: hidden; 
+    margin-bottom: 30px;
+}
+
+.progress-fill { 
+    background: var(--soft-accent); 
+    height: 100%; 
+    transition: width 0.5s ease; 
+}
+
+.question-text { 
+    color: var(--primary-dark); 
+    font-size: 1.5em; 
+    margin-bottom: 25px; 
+    font-weight: 700; 
+}
+
+.option-item { 
+    margin: 12px 0; 
+    border: 1px solid rgba(52, 61, 75, 0.15); 
+    border-radius: 10px; 
+    transition: all 0.2s; 
+    background: var(--white);
+}
+
+.option-item:hover { 
+    border-color: var(--soft-accent); 
+    background-color: rgba(217, 163, 124, 0.05); 
+}
+
+.option-item label { 
+    display: flex; 
+    align-items: center; 
+    padding: 16px; 
+    cursor: pointer; 
+    width: 100%; 
+}
+
+.option-item input { 
+    margin-right: 15px; 
+    accent-color: var(--primary-dark); 
+}
+
+/* Feedback Vizual Review */
+.review-mode { pointer-events: none; }
+.option-correct { background-color: #e8f5e9 !important; border-color: #2e7d32 !important; }
+.option-wrong { background-color: #ffebee !important; border-color: var(--highlight) !important; }
+
+/* 
+   ==========================================================================
+   CASETA AI (GALBEN FADED - MULT MAI CALM)
+   ========================================================================== 
+*/
+.ai-feedback { 
+    background-color: var(--cream-faded); /* Nuanța deschisă/faded */
+    border-left: 6px solid var(--soft-accent); 
+    padding: 25px; 
+    margin: 25px 0; 
+    border-radius: 12px;
+    color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(217, 163, 124, 0.08); /* Umbră mai discretă */
+    text-align: left;
+}
+
+.ai-title { 
+    color: var(--accent-blue); 
+    font-weight: 800; 
+    display: block; 
+    margin-bottom: 8px; 
+    text-transform: uppercase; 
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+.ai-text { font-style: italic; line-height: 1.6; margin: 0; }
+
+/* 
+   ==========================================================================
+   PAGINA DE REZULTATE
+   ========================================================================== 
+*/
+.result-container { max-width: 750px; margin: 0 auto; text-align: center; }
+
+.grade-circle {
+    /* Dimensiuni */
+    width: 160px;
+    height: 160px;
+    
+    /* Centrarea cercului în card (Orizontală) */
+    margin: 30px auto; 
+    
+    /* Transformarea în cerc */
+    border-radius: 50%;
+    border: 5px solid var(--peach-tan); /* sau culoarea ta principală */
+    
+    /* Centrarea textului în interiorul cercului (Verticală și Orizontală) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Design extra */
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.grade-value {
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--peach-tan);
+    line-height: 1;
+}
+
+.grade-label {
+    font-size: 0.9em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.stats-grid-result { 
+    display: flex; 
+    background: rgba(52, 61, 75, 0.03); 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin-bottom: 35px; 
+    border: 1px solid rgba(52, 61, 75, 0.1);
+}
+
+.stat-box { flex: 1; text-align: center; }
+.stat-box:not(:last-child) { border-right: 1px solid rgba(52, 61, 75, 0.1); }
+.stat-num { display: block; font-size: 1.8em; font-weight: 800; color: var(--primary-dark); }
+.stat-text { font-size: 0.8em; color: var(--accent-blue); font-weight: 600; text-transform: uppercase; }
+
+.irt-explanation-container {
+    text-align: left;
+    background: var(--primary-dark);
+    padding: 25px;
+    border-radius: 16px;
+    color: #f8f9fa;
+    margin-bottom: 40px;
+}
+
+.irt-explanation-container summary { 
+    color: var(--cream-faded); 
+    font-weight: 700; 
+    cursor: pointer; 
+    outline: none; 
+}
+
+.formula-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(237, 224, 159, 0.2);
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    margin: 15px 0;
+}
+
+/* 
+   ==========================================================================
+   BUTOANE & ANIMATII
+   ========================================================================== 
+*/
+.btn-start { 
+    background-color: var(--primary-dark); 
+    color: var(--white); 
+    border: none; 
+    padding: 16px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-weight: 700; 
+    text-align: center;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-size: 1.1em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-start:hover { 
+    background-color: var(--accent-blue); 
+    box-shadow: 0 4px 15px rgba(52, 61, 75, 0.2);
+}
+
+.cursor-blink::after { content: '|'; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.btn-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* Responsive fix */
+@media (max-width: 600px) {
+    .stats-grid-result { flex-direction: column; gap: 15px; }
+    .stat-box:not(:last-child) { border-right: none; border-bottom: 1px solid rgba(52, 61, 75, 0.1); padding-bottom: 15px; }
+}
+
+.resource-card {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #ffffff;
+    border: 1px solid #d9a37c;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.resource-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.resource-card a {
+    text-decoration: none;
+    color: #343d4b !important;
+    font-weight: bold;
+}
