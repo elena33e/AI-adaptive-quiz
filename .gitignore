@@ -1,0 +1,37 @@
+# =========================
+# Build & Compiled output
+# =========================
+# Directorul generat de Maven la compilare
+target/
+
+# =========================
+# IDEs & Editor configs
+# =========================
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+
+# NetBeans
+nb-configuration.xml
+
+# =========================
+# Databases & Local state
+# =========================
+# Fișierele bazei de date SQLite și configurările DB Browser
+adaptive_test.db
+adaptive_test.sqbpro
+*.sqlite
+*.sqlite3
+*.db
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
+
+# Application secrets and local configs
+src/main/resources/META-INF/config.properties
